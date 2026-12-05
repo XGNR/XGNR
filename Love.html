@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love 💗</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffe0ec, #f7c6ff);
+      font-family: Tahoma, sans-serif;
+      color: #8e2454;
+      text-align: center;
+    }
+
+    .card {
+      padding: 40px 25px;
+      margin: 20px;
+      max-width: 500px;
+      width: 90%;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid white;
+      border-radius: 25px;
+      box-shadow: 0 10px 35px rgba(150, 50, 100, 0.15);
+    }
+
+    h1 {
+      font-size: 27px;
+      line-height: 1.8;
+    }
+
+    #clock {
+      margin-top: 25px;
+      font-size: 23px;
+      font-weight: bold;
+      direction: ltr;
+      color: #c13d78;
+    }
+
+    #date {
+      margin-top: 12px;
+      font-size: 17px;
+    }
+
+    .heart {
+      font-size: 45px;
+      margin-top: 20px;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+      50% { transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>بازم به یادتم ایلماه جانم 💗</h1>
+
+    <div id="date"></div>
+    <div id="clock"></div>
+
+    <div class="heart">💗</div>
+  </main>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+
+      document.getElementById("date").textContent =
+        new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          timeZone: "Asia/Tehran"
+        }).format(now);
+
+      document.getElementById("clock").textContent =
+        new Intl.DateTimeFormat("fa-IR", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+          timeZone: "Asia/Tehran"
+        }).format(now);
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
